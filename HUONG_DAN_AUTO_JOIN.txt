@@ -1,0 +1,235 @@
+📌 HƯỚNG DẪN AUTO-JOIN NHÓM ZALO
+========================================
+
+🎯 TÍNH NĂNG:
+Bot sẽ **TỰ ĐỘNG**:
+1. Phát hiện link nhóm Zalo (format: https://zalo.me/g/xxxxx)
+2. Tham gia vào nhóm đó
+3. Gửi nội dung chào từ file noidung.txt
+
+---
+
+⚙️ SETUP INITIAL
+========================================
+
+1️⃣ Tạo file nội dung (đã có sẵn):
+   📄 noidung.txt
+   
+   Nội dung mặc định:
+   ```
+   👋 Xin chào mọi người! 
+   🤖 Tôi là bot hỗ trợ tự động của nhóm
+   ✨ Sẵn sàng phục vụ bạn 24/7
+   ...
+   ```
+
+2️⃣ Chạy bot:
+   npm start
+
+3️⃣ Auto-join sẽ hoạt động ngay!
+
+---
+
+🔧 CÁC LỆNH QUẢN LÝ
+========================================
+
+/autojoin on
+├─ Bật chế độ auto-join
+├─ Bot sẽ join khi thấy link
+
+/autojoin off
+├─ Tắt chế độ auto-join
+├─ Bot sẽ KHÔNG join nữa
+
+/autojoin view
+├─ Xem nội dung tin nhắn hiện tại
+
+/autojoin setnoidung <text>
+├─ Đặt nội dung tin nhắn mới
+├─ Ví dụ: /autojoin setnoidung Xin chào các bạn!
+
+/autojoin (status)
+├─ Xem trạng thái auto-join
+├─ Mặc định nếu không có tham số
+
+---
+
+📝 THAY ĐỐI NỘI DUNG TIN NHẮN
+========================================
+
+📌 Cách 1: Dùng lệnh
+   /autojoin setnoidung Nội dung mới của bạn
+
+📌 Cách 2: Chỉnh sửa file trực tiếp
+   📄 File: noidung.txt
+   
+   Thay thế nội dung & save, bot sẽ tự load
+
+---
+
+💡 VÍ DỤ HOẠT ĐỘNG
+========================================
+
+Bước 1: User A gửi tin nhắn trong nhóm:
+   "Mọi người join nhóm này nhé: https://zalo.me/g/mqhezc750"
+
+Bước 2: Bot phát hiện link
+
+Bước 3: Bot tự động:
+   ✅ Join vào nhóm có ID: mqhezc750
+   ✅ Gửi tin nhắn từ noidung.txt
+
+Bước 4: Nhóm mới thấy bot đã join & nhận tin chào
+
+---
+
+📊 WORKFLOW CHI TIẾT
+========================================
+
+1. npm start
+   ↓
+2. Bot khởi động & load autojoinzalo.js
+   ↓
+3. Event listener chờ tin nhắn mới
+   ↓
+4. Khi nhận tin nhắn chứa link zalo.me/g/xxxxx
+   ↓
+5. Kiểm tra config.enabled === true
+   ↓
+6. Lấy nội dung từ noidung.txt
+   ↓
+7. Join vào nhóm qua link
+   ↓
+8. Gửi tin nhắn chào
+   ↓
+9. Log ra console: ✅ Join + Gửi thành công
+
+---
+
+⚠️ LƯU Ý QUAN TRỌNG
+========================================
+
+❗ API Limitation:
+   • zca-js có thể không support join từ link trực tiếp
+   • Nếu gặp lỗi: "joinGroupViaLink not found"
+   • Cần dùng API khác hoặc manual join
+
+🔒 Security:
+   • Chỉ Admin (role 2) mới điều khiển auto-join
+   • File noidung.txt ai cũng có thể xem
+   • File config.json lưu trạng thái bật/tắt
+
+⏱️ Timing:
+   • Delay 2 giây giữa mỗi lần join (tránh spam)
+   • Delay 1 giây trước khi gửi tin nhắn
+   • Tổng ~3 giây cho 1 link
+
+📌 Format Link:
+   ✅ https://zalo.me/g/mqhezc750
+   ✅ https://zalo.me/g/fntnrz902
+   ❌ zalo.me/g/mqhezc750 (thiếu https://)
+   ❌ http://zalo.me/g/xxxxx (http thay vì https)
+
+---
+
+🔍 TROUBLESHOOTING
+========================================
+
+❓ Bot không tự động join?
+✅ Giải pháp:
+   1. Kiểm tra /autojoin status → Phải là ON
+   2. Link phải có đúng format: https://zalo.me/g/xxxxx
+   3. Kiểm tra console xem có lỗi không
+   4. Restart bot: /restart
+
+❓ Bot join nhưng không gửi tin nhắn?
+✅ Giải pháp:
+   1. Kiểm tra file noidung.txt có tồn tại không
+   2. Kiểm tra nội dung noidung.txt
+   3. Bot có quyền gửi tin trong nhóm không?
+   4. Xem console logs
+
+❓ Bot spam quá nhiều?
+✅ Giải pháp:
+   1. Bật tắt auto-join: /autojoin off
+   2. Tăng delay trong code (mặc định 2-3 giây)
+   3. Giới hạn số link mỗi tin nhắn
+
+❓ Lỗi "joinGroupViaLink not found"?
+✅ Giải pháp:
+   1. Check version zca-js có support không
+   2. Nâng cấp: npm install zca-js@latest
+   3. Hoặc dùng API khác để join
+
+---
+
+🎯 MỤC ĐÍCH SỬ DỤNG
+========================================
+
+✅ Tốt cho:
+   • Thu thập link nhóm tự động
+   • Quảng cáo bot qua nhiều nhóm
+   • Tham gia nhóm mới nhanh chóng
+   • Tiết kiệm thời gian join manual
+
+⚠️ CẢNH CÁO:
+   • KHÔNG dùng để spam nhiều nhóm
+   • Tôn trọng luật của mỗi nhóm
+   • Nếu admin bốc bạn → bôi nhơ name
+   • Có thể bị block nếu spam quá
+
+---
+
+📋 CONFIG FILE
+========================================
+
+Tệp: plugins/autojoin_config.json
+
+Cấu trúc:
+{
+  "enabled": true
+}
+
+• enabled: true = BẬT | false = TẮT
+
+---
+
+📂 CẤU TRÚC FILE
+========================================
+
+root/
+├── noidung.txt (Nội dung chào)
+├── plugins/
+│   ├── events/
+│   │   └── autojoinzalo.js (Event listener)
+│   ├── commands/
+│   │   └── autojoin.js (Lệnh quản lý)
+│   └── autojoin_config.json (Config)
+└── ...
+
+---
+
+🚀 QUICK START
+========================================
+
+1. npm start
+2. Ai gửi link: https://zalo.me/g/xxxxx
+3. Bot tự động join & gửi tin
+4. Done! 🎉
+
+---
+
+📞 LIÊN HỆ HỖ TRỢ
+========================================
+
+Nếu gặp lỗi:
+1. Xem console logs
+2. Kiểm tra /autojoin status
+3. Restart: /restart
+4. Kiểm tra version zca-js
+
+---
+
+Created: 2026-02-01
+Version: 1.0.0
+Author: Truon

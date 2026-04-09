@@ -1,0 +1,10 @@
+node_modules/
+account.json
+cookie.json
+qr.png
+data/
+package-lock.json
+__pycache__/
+.venv/
+*.pyc
+plugins/links_storage/all_zalo_links.txt 

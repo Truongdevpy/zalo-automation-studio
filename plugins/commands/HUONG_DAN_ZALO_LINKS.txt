@@ -1,0 +1,215 @@
+📌 HƯỚNG DẪN SỬ DỤNG CHỨC NĂNG LẤY LINK NHÓM ZALO
+================================================
+
+🎯 TỔNG QUAN
+Bot sẽ **TỰ ĐỘNG** lấy tất cả link nhóm Zalo từ tin nhắn và lưu vào file.
+
+📂 CẤU TRÚC FILE LƯỚI
+links_storage/
+├── all_zalo_links.txt          (Tất cả link từ các nhóm)
+├── group_[threadId].txt         (Link riêng của từng nhóm)
+├── zalo_links_[timestamp].csv   (Export CSV)
+├── zalo_links_[timestamp].json  (Export JSON)
+└── zalo_links_[timestamp].txt   (Export TXT)
+
+---
+
+🔧 CÁC LỆNH AVAILABLE
+================================================
+
+1️⃣ /extractzalolinks
+   📝 Mô tả: Lấy link từ tin nhắn gần nhất & lưu vào file
+   👤 Quyền: Admin+
+   💡 Cách dùng:
+      • Gửi tin nhắn chứa link: https://zalo.me/g/xxxxx
+      • Dùng: /extractzalolinks
+   
+   📊 Output:
+      ✅ Đã lưu thành công!
+      📊 Thống kê:
+      ├─ Tổng link: 5
+      ├─ Link mới: 2
+      ├─ Link cũ: 3
+      └─ Vị trí file: links_storage/zalo_links_xxxxx.txt
+
+   ❌ Xóa file:
+      /extractzalolinks clear
+
+---
+
+2️⃣ /viewzalolinks [all|group]
+   📝 Mô tả: Xem danh sách link đã lưu
+   👤 Quyền: Mọi người
+   💡 Cách dùng:
+      • /viewzalolinks all      → Xem TẤT CẢ link
+      • /viewzalolinks group    → Xem link nhóm này
+      • /viewzalolinks         → Mặc định là 'group'
+   
+   📊 Output:
+      📊 TẤT CẢ LINK NHÓM ZALO (Tổng: 25)
+      1. https://zalo.me/g/mqhezc750
+      2. https://zalo.me/g/fntnrz902
+      3. https://zalo.me/g/vhskhz242
+      ...
+
+---
+
+3️⃣ /exportzalolinks [format]
+   📝 Mô tả: Xuất link ra file CSV/JSON/TXT
+   👤 Quyền: Admin+
+   💡 Cách dùng:
+      • /exportzalolinks csv   → Export CSV
+      • /exportzalolinks json  → Export JSON
+      • /exportzalolinks txt   → Export TXT
+      • /exportzalolinks      → Mặc định CSV
+   
+   📊 Output:
+      ✅ Xuất thành công!
+      📊 Thông tin:
+      ├─ Định dạng: CSV
+      ├─ Tổng link: 25
+      ├─ Tên file: zalo_links_1706789234.csv
+      └─ Vị trí: links_storage/zalo_links_1706789234.csv
+
+---
+
+🤖 TÍNH NĂNG TỰ ĐỘNG
+================================================
+
+Sự kiện: autoextractlinks
+
+⚙️ Cách hoạt động:
+   • Mỗi khi ai gửi tin nhắn chứa link zalo.me/g/xxxxx
+   • Bot sẽ tự động lấy và lưu vào:
+     ✅ File global: all_zalo_links.txt
+     ✅ File theo nhóm: group_[threadId].txt
+   • Tự động loại bỏ link trùng lặp
+   • Cập nhật thông tin người gửi & thời gian
+
+📊 Ví dụ:
+   User A gửi: "Mời vào nhóm https://zalo.me/g/mqhezc750"
+   → Bot tự động lưu link này vào file
+
+---
+
+📋 VÍ DỤ FILE LƯU TRỮ
+================================================
+
+📄 File: all_zalo_links.txt
+╔════════════════════════════════════╗
+║   TẤT CẢ LINK NHÓM ZALO             ║
+║   Cập nhật: 1/2/2026 16:45:50   ║
+╚════════════════════════════════════╝
+
+1. https://zalo.me/g/mqhezc750
+2. https://zalo.me/g/fntnrz902
+3. https://zalo.me/g/vhskhz242
+4. https://zalo.me/g/abcdef123
+5. https://zalo.me/g/xyz789012
+
+---
+
+📄 File: group_1234567890.txt
+╔════════════════════════════════════╗
+║   LINK NHÓM ZALO - Nhóm Tiêu        ║
+║   Nhóm ID: 1234567890        ║
+║   Cập nhật: 1/2/2026 16:45:50  ║
+╚════════════════════════════════════╝
+
+📊 Thống kê:
+• Tổng link: 5
+• Link mới: 2
+
+📝 Danh sách:
+1. https://zalo.me/g/mqhezc750
+2. https://zalo.me/g/fntnrz902
+3. https://zalo.me/g/vhskhz242
+4. https://zalo.me/g/abcdef123
+5. https://zalo.me/g/xyz789012
+
+📌 Người đăng link gần nhất:
+• Tên: Trương Thanh Bình
+• Thời gian: 1/2/2026 16:45:50
+
+---
+
+📊 File Export: zalo_links_1706789234.csv
+STT,Link Nhóm Zalo,Ngày Lưu
+1,"https://zalo.me/g/mqhezc750","1/2/2026 16:45:50"
+2,"https://zalo.me/g/fntnrz902","1/2/2026 16:44:30"
+3,"https://zalo.me/g/vhskhz242","1/2/2026 16:43:15"
+...
+
+---
+
+💡 TIPS & LƯỚI LƯU Ý
+================================================
+
+✅ ĐIỀU TỐT:
+  • Tự động lưu - không cần thủ công
+  • Loại bỏ link trùng
+  • Lưu theo nhóm & tổng hợp
+  • Export ra nhiều định dạng
+  • Có thời gian cập nhật
+
+⚠️ LƯU Ý:
+  • Chỉ lưu link format: https://zalo.me/g/xxxxx
+  • Link không hợp lệ sẽ bị bỏ qua
+  • File TXT dễ đọc nhất
+  • File CSV dễ import vào Excel
+  • File JSON dễ xử lý lập trình
+
+📌 CÁC LỆNH LIÊN QUAN:
+  • /menu → Xem tất cả lệnh
+  • /help extractzalolinks → Chi tiết lệnh
+  • /help viewzalolinks → Chi tiết lệnh
+  • /help exportzalolinks → Chi tiết lệnh
+
+---
+
+🔒 BẢO MẬT
+================================================
+
+✅ Quyền hạn:
+  • extractzalolinks: Admin+ (role 2)
+  • viewzalolinks: Mọi người (role 0)
+  • exportzalolinks: Admin+ (role 2)
+
+📁 File được lưu tại: plugins/links_storage/
+   (Chỉ bot & admin có thể truy cập)
+
+---
+
+❓ CÂU HỎI THƯỜNG GẶP (FAQ)
+================================================
+
+Q: Bot có lưu được link từ tin cũ không?
+A: Không. Bot chỉ lưu link từ tin nhắn gửi sau khi bot khởi động.
+
+Q: Có cách nào lưu hàng loạt link cũ?
+A: Có. Hãy sao chép toàn bộ tin nhắn chứa link, rồi dùng /extractzalolinks
+
+Q: File lưu ở đâu?
+A: plugins/links_storage/ trong thư mục bot
+
+Q: Có thể xóa link trùng không?
+A: Bot tự động xóa. Không cần làm gì thêm.
+
+Q: Làm thế nào để export ra Excel?
+A: Dùng /exportzalolinks csv rồi mở file .csv bằng Excel
+
+---
+
+📞 LIÊN HỆ & HỖ TRỢ
+================================================
+
+Nếu có vấn đề:
+1. Kiểm tra quyền (cần Admin+ cho một số lệnh)
+2. Xóa cache & restart bot: /restart
+3. Kiểm tra file logs
+
+---
+
+Created: 2026-02-01
+Version: 1.0.0
+Author: Truon

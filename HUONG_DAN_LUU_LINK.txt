@@ -1,0 +1,301 @@
+╔════════════════════════════════════════════════════════════════════╗
+║              🎯 HƯỚNG DẪN LƯU LINK NHÓM ZALO - FIX LỖI             ║
+╚════════════════════════════════════════════════════════════════════╝
+
+📌 VẤN ĐỀ ĐÃ FIX
+════════════════════════════════════════════════════════════════════
+
+❌ Lỗi cũ:
+   api.joinGroupViaLink is not a function
+   → zca-js không hỗ trợ API join nhóm
+
+✅ Giải pháp mới:
+   Bot sẽ LƯU LINK vào file thay vì join trực tiếp
+   → Tất cả link sẽ được lưu vào linknhom.txt
+   → Bạn có thể join thủ công hoặc dùng tool khác
+
+════════════════════════════════════════════════════════════════════
+
+🎯 TÍNH NĂNG MỚI
+════════════════════════════════════════════════════════════════════
+
+✅ TỰ ĐỘNG LƯU LINK
+   • Bot tự động lưu khi thấy link zalo.me/g/xxxxx
+   • Lưu vào file: linknhom.txt
+   • Loại bỏ link trùng lặp tự động
+
+✅ QUẢN LÝ LINK
+   • Xem danh sách link
+   • Thêm link thủ công
+   • Xóa link cụ thể
+
+✅ LƯU TRỮ AN TOÀN
+   • Timestamp cập nhật
+   • File định dạng đẹp
+   • Dễ đọc & dễ quản lý
+
+════════════════════════════════════════════════════════════════════
+
+📋 DANH SÁCH LỆNH
+════════════════════════════════════════════════════════════════════
+
+1️⃣ /linkgroups
+   • Xem tất cả link đã lưu
+   • /linkgroups → Xem danh sách
+   • /linkgroups clear → Xóa tất cả
+
+2️⃣ /addlink <link>
+   • Thêm link thủ công
+   • /addlink https://zalo.me/g/xxxxx
+   • Quyền: Admin+
+
+3️⃣ /removelink <link hoặc số>
+   • Xóa link cụ thể
+   • /removelink https://zalo.me/g/xxxxx
+   • /removelink 1 (xóa link số 1)
+   • Quyền: Admin+
+
+════════════════════════════════════════════════════════════════════
+
+🎯 CÁCH HOẠT ĐỘNG
+════════════════════════════════════════════════════════════════════
+
+BƯỚC 1: Bot chạy (npm start)
+   └─ Event autojoinzalo.js listener chờ tin nhắn
+
+BƯỚC 2: Ai gửi link nhóm
+   └─ "Mời vào nhóm: https://zalo.me/g/mqhezc750"
+
+BƯỚC 3: Bot phát hiện link
+   └─ [AUTO-JOIN] 🔗 Phát hiện link: https://zalo.me/g/mqhezc750
+
+BƯỚC 4: Bot lưu link
+   └─ [AUTO-JOIN] ✅ Lưu link thành công: https://zalo.me/g/mqhezc750
+
+BƯỚC 5: Link lưu vào file
+   └─ File: linknhom.txt (tại root directory)
+
+BƯỚC 6: Bạn có thể xem & quản lý
+   └─ /linkgroups → Xem danh sách
+   └─ /removelink 1 → Xóa link
+
+════════════════════════════════════════════════════════════════════
+
+💡 VÍ DỤ THỰC TẾ
+════════════════════════════════════════════════════════════════════
+
+TÌNH HUỐNG 1: Xem tất cả link
+   User: /linkgroups
+   
+   Bot trả lời:
+   📋 DANH SÁCH LINK NHÓM ZALO
+   
+   📊 Tổng: 3 nhóm
+   
+   1. https://zalo.me/g/jbrhrr039
+   2. https://zalo.me/g/ryfrcm216
+   3. https://zalo.me/g/secyaj506
+
+────────────────────────────────────
+
+TÌNH HUỐNG 2: Thêm link thủ công
+   User: /addlink https://zalo.me/g/mqhezc750
+   
+   Bot trả lời:
+   ✅ Đã thêm thành công!
+   
+   📊 Thống kê:
+   ├─ Link mới: 1
+   ├─ Tổng cộng: 4
+   └─ Vị trí: linknhom.txt
+   
+   🔗 Link vừa thêm:
+   https://zalo.me/g/mqhezc750
+
+────────────────────────────────────
+
+TÌNH HUỐNG 3: Xóa link
+   User: /removelink 1
+   
+   Bot trả lời:
+   ✅ Đã xóa thành công!
+   
+   🔗 Link bị xóa:
+   https://zalo.me/g/jbrhrr039
+   
+   📊 Còn lại: 3 link
+
+════════════════════════════════════════════════════════════════════
+
+📂 FILE ĐƯỢC TẠO
+════════════════════════════════════════════════════════════════════
+
+linknhom.txt
+├─ Vị trí: Root directory
+├─ Nội dung: Danh sách link nhóm
+├─ Format: Mỗi link 1 dòng
+└─ Ví dụ:
+   ╔════════════════════════════════════════════╗
+   ║        DANH SÁCH LINK NHÓM ZALO            ║
+   ║        Cập nhật: 1/2/2026 17:00:00        ║
+   ╚════════════════════════════════════════════╝
+   
+   https://zalo.me/g/jbrhrr039
+   https://zalo.me/g/ryfrcm216
+   https://zalo.me/g/secyaj506
+
+════════════════════════════════════════════════════════════════════
+
+🔧 LỆNH QUẢN LÝ
+════════════════════════════════════════════════════════════════════
+
+XEM:
+   /linkgroups          ← Xem tất cả
+   /linkgroups clear    ← Xóa tất cả
+
+THÊM:
+   /addlink [link]      ← Thêm link (Admin+)
+
+XÓA:
+   /removelink [link]   ← Xóa link (Admin+)
+   /removelink [số]     ← Xóa theo số thứ tự (Admin+)
+
+════════════════════════════════════════════════════════════════════
+
+⚙️ CẤU HÌNH
+════════════════════════════════════════════════════════════════════
+
+Auto-join vẫn hoạt động:
+   /autojoin on/off     ← Kiểm soát tự động lưu link
+
+Nội dung chào (nếu muốn):
+   /autojoin setnoidung [text]
+
+File lưu link:
+   linknhom.txt         ← Tự động tạo & cập nhật
+
+════════════════════════════════════════════════════════════════════
+
+📊 LOG HOẠT ĐỘNG
+════════════════════════════════════════════════════════════════════
+
+Console log:
+   [AUTO-JOIN] 🔗 Phát hiện link: https://zalo.me/g/xxxxx
+   [AUTO-JOIN] ✅ Lưu link thành công: https://zalo.me/g/xxxxx
+   [AUTO-JOIN] ℹ️ Link đã lưu trước: https://zalo.me/g/xxxxx
+   [AUTO-JOIN] 📊 Đã lưu 3 link vào linknhom.txt
+
+File log:
+   plugins/join_logs/autojoin.log
+
+════════════════════════════════════════════════════════════════════
+
+✨ ĐIỂM NỔI BẬT
+════════════════════════════════════════════════════════════════════
+
+✅ KHÔNG SPAM
+   • Không cố join nhóm (API không hỗ trợ)
+   • Chỉ lưu link an toàn
+
+✅ TỰ ĐỘNG
+   • Phát hiện link tự động
+   • Lưu link tự động
+   • Loại bỏ trùng tự động
+
+✅ DỄ QUẢN LÝ
+   • Xem danh sách dễ
+   • Thêm/xóa nhanh
+   • Định dạng đẹp
+
+✅ AN TOÀN
+   • Backup file tự động
+   • Timestamp cập nhật
+   • Log chi tiết
+
+════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START
+════════════════════════════════════════════════════════════════════
+
+1. npm start
+   └─ Bot chạy
+
+2. Ai gửi link trong nhóm
+   └─ "Join nhóm: https://zalo.me/g/xxxxx"
+
+3. Bot tự động lưu
+   └─ Link lưu vào linknhom.txt
+
+4. Xem link
+   └─ /linkgroups
+
+5. Quản lý link
+   └─ /addlink [link]
+   └─ /removelink [link hoặc số]
+
+════════════════════════════════════════════════════════════════════
+
+❓ CÂU HỎI THƯỜNG GẶP
+════════════════════════════════════════════════════════════════════
+
+Q: Tại sao không join nhóm được?
+A: zca-js không hỗ trợ API join. Nên bot lưu link để bạn join thủ công.
+
+Q: Làm sao join nhóm từ danh sách?
+A: Dùng /linkgroups xem link, rồi click hoặc copy-paste vào Zalo.
+
+Q: Có bao nhiêu link?
+A: Không giới hạn. /linkgroups sẽ hiển thị tất cả.
+
+Q: Có thể export ra Excel?
+A: Có. Copy nội dung linknhom.txt vào Excel hoặc GG Sheet.
+
+Q: Link trùng được lưu không?
+A: Không. Bot tự động loại bỏ link trùng.
+
+Q: Có thể tự động join được không?
+A: Tạm thời không (API không support). Phải join thủ công.
+
+════════════════════════════════════════════════════════════════════
+
+⚠️ LƯU Ý
+════════════════════════════════════════════════════════════════════
+
+✅ NÊN LÀM:
+   • Kiểm tra log thường xuyên
+   • Xóa link cũ không dùng
+   • Backup file linknhom.txt
+
+❌ KHÔNG NÊN LÀM:
+   • Xóa tất cả link một lúc
+   • Sửa file linknhom.txt thủ công
+   • Gửi link spam
+
+════════════════════════════════════════════════════════════════════
+
+📞 LIÊN HỆ
+════════════════════════════════════════════════════════════════════
+
+Nếu có lỗi:
+1. Kiểm tra console log
+2. Kiểm tra file linknhom.txt
+3. Restart bot: /restart
+4. Xem hướng dẫn: README_AUTO_JOIN.txt
+
+════════════════════════════════════════════════════════════════════
+
+🎉 HOÀN THÀNH!
+
+Bây giờ bot sẽ:
+✅ Tự động phát hiện link zalo.me/g/xxxxx
+✅ Tự động lưu vào linknhom.txt
+✅ Tự động loại bỏ link trùng
+✅ Cho phép quản lý link dễ dàng
+
+Chúc bạn sử dụng thành công! 🚀
+
+════════════════════════════════════════════════════════════════════
+
+Created: 2026-02-01
+Version: 1.0.0 (Fixed)
+Author: Truon

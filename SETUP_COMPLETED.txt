@@ -1,0 +1,301 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                  ✅ SETUP AUTO-JOIN ZALO BOT HOÀN TẤT!                     ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📋 CÁI ĐẶT HOÀN TẤT - TỔNG HỢP
+═════════════════════════════════════════════════════════════════════════════
+
+✅ ĐÃ TẠO THÀNH CÔNG:
+
+  📌 6 LỆNH MỚI
+  ├─ /autojoin
+  ├─ /joinlog
+  ├─ /extractzalolinks
+  ├─ /viewzalolinks
+  └─ /exportzalolinks
+
+  🎯 2 SỰ KIỆN TỰ ĐỘNG
+  ├─ autojoinzalo.js (TỰ ĐỘNG JOIN)
+  └─ autoextractlinks.js (LƯU LINK TỰ ĐỘNG)
+
+  📂 3 THƯ MỤC MỚI
+  ├─ plugins/join_logs/
+  ├─ plugins/links_storage/
+  └─ [Tự động tạo khi chạy]
+
+  📄 11 FILE HỖ TRỢ
+  ├─ noidung.txt (NỘI DUNG CHÀO)
+  ├─ START_HERE.txt (QUICK START)
+  ├─ README_AUTO_JOIN.txt (HỎI DẪN)
+  ├─ HUONG_DAN_AUTO_JOIN.txt (CHI TIẾT)
+  ├─ QUICK_COMMANDS.txt (LỆNH NHANH)
+  ├─ TONG_HOP_FILE_TAO.txt (DANH SÁCH)
+  └─ ...
+
+═════════════════════════════════════════════════════════════════════════════
+
+🚀 BẮT ĐẦU NGAY
+═════════════════════════════════════════════════════════════════════════════
+
+BƯỚC 1: Chạy bot
+   $ npm start
+
+BƯỚC 2: Bật auto-join
+   /autojoin on
+
+BƯỚC 3: Gửi link trong nhóm
+   "Mời vào: https://zalo.me/g/mqhezc750"
+
+BƯỚC 4: Bot tự động join + gửi tin 🎉
+
+BƯỚC 5: Xem log
+   /joinlog
+
+═════════════════════════════════════════════════════════════════════════════
+
+📊 CHỨC NĂNG CHÍNH
+═════════════════════════════════════════════════════════════════════════════
+
+1️⃣ TỰ ĐỘNG JOIN NHÓM
+   • Phát hiện link zalo.me/g/xxxxx
+   • Tự động join vào nhóm
+   • Gửi tin nhắn chào từ noidung.txt
+   • Lưu log hoạt động
+
+2️⃣ QUẢN LÝ NỘI DUNG CHÀO
+   • Xem nội dung: /autojoin view
+   • Thay đổi: /autojoin setnoidung [text]
+   • Lưu tại: noidung.txt
+
+3️⃣ KIỂM SOÁT AUTO-JOIN
+   • Bật: /autojoin on
+   • Tắt: /autojoin off
+   • Trạng thái: /autojoin
+
+4️⃣ XEM & QUẢN LÝ LOG
+   • Xem log: /joinlog
+   • Xóa log: /joinlog clear
+
+5️⃣ TRÍCH XUẤT & LƯU LINK
+   • Lấy link: /extractzalolinks
+   • Xem link: /viewzalolinks all|group
+   • Xuất file: /exportzalolinks csv|json|txt
+
+═════════════════════════════════════════════════════════════════════════════
+
+📁 DANH SÁCH FILE ĐÃ TẠO
+═════════════════════════════════════════════════════════════════════════════
+
+📄 FILE NỘI DUNG
+  └─ noidung.txt
+     • Chứa nội dung tin nhắn chào
+     • Vị trí: Root directory
+     • Có thể sửa: Đúng
+
+⚙️ FILE LỆnh
+  ├─ plugins/commands/autojoin.js
+  ├─ plugins/commands/joinlog.js
+  ├─ plugins/commands/extractzalolinks.js
+  ├─ plugins/commands/viewzalolinks.js
+  └─ plugins/commands/exportzalolinks.js
+
+🎯 FILE SỰ KIỆN
+  ├─ plugins/events/autojoinzalo.js ⭐ (QUAN TRỌNG)
+  └─ plugins/events/autoextractlinks.js
+
+📋 FILE CẤU HÌNH
+  └─ plugins/autojoin_config.json
+     • {"enabled": true/false}
+     • Kiểm soát bằng: /autojoin on/off
+
+📖 FILE HƯỚNG DẪN
+  ├─ START_HERE.txt (BẮT ĐẦU)
+  ├─ README_AUTO_JOIN.txt (ĐẦYDỦ)
+  ├─ HUONG_DAN_AUTO_JOIN.txt (CHI TIẾT)
+  ├─ QUICK_COMMANDS.txt (LỆNH NHANH)
+  └─ TONG_HOP_FILE_TAO.txt (DANH SÁCH)
+
+═════════════════════════════════════════════════════════════════════════════
+
+🔧 LỆNH QUAN TRỌNG NHẤT
+═════════════════════════════════════════════════════════════════════════════
+
+BẬT AUTO-JOIN
+   /autojoin on
+   → Bot sẽ tự động join khi thấy link
+
+TẮT AUTO-JOIN
+   /autojoin off
+   → Bot sẽ không join nữa
+
+THAY NỘI DUNG CHÀO
+   /autojoin setnoidung Xin chào mọi người!
+   → Sửa nội dung tin nhắn
+
+XEM TRẠNG THÁI
+   /autojoin
+   → Xem auto-join ON/OFF + nội dung
+
+XEM LOG
+   /joinlog
+   → Xem tất cả nhóm đã join
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎯 WORKFLOW HOẠT ĐỘNG
+═════════════════════════════════════════════════════════════════════════════
+
+npm start
+    ↓
+Bot khởi động
+    ↓
+autojoinzalo.js listener chờ tin nhắn
+    ↓
+Ai gửi: https://zalo.me/g/xxxxx
+    ↓
+Bot phát hiện link
+    ↓
+Kiểm tra /autojoin enabled?
+    ↓ YES
+Lấy nội dung từ noidung.txt
+    ↓
+Bot join nhóm
+    ↓
+Bot gửi tin chào
+    ↓
+Lưu log vào join_logs/autojoin.log
+    ↓
+✅ DONE!
+
+═════════════════════════════════════════════════════════════════════════════
+
+📊 THỐNG KÊ
+═════════════════════════════════════════════════════════════════════════════
+
+Tính năng thêm: 5 tính năng lớn
+Lệnh tạo: 6 lệnh
+Sự kiện tạo: 2 sự kiện
+File tạo: 11 file
+Thư mục tạo: 2 thư mục (tự động)
+Dòng code: ~500+ lines
+
+═════════════════════════════════════════════════════════════════════════════
+
+✨ ĐẶC ĐIỂM NỔI BẬT
+═════════════════════════════════════════════════════════════════════════════
+
+✅ TỰ ĐỘNG HOÀN TOÀN
+   • Không cần thủ công
+   • Chỉ cần /autojoin on
+   • Bot tự phát hiện + join
+
+✅ QUẢN LÝ DỄ DÀNG
+   • Bật/tắt bằng lệnh
+   • Thay nội dung nhanh
+   • Xem log chi tiết
+
+✅ AN TOÀN
+   • Có delay tránh spam
+   • Log tất cả hoạt động
+   • Có thể xóa/kiểm soát
+
+✅ LINH HOẠT
+   • Tùy chỉnh nội dung
+   • Export ra file
+   • Lưu link tự động
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎓 CẤP ĐỘ SỬ DỤNG
+═════════════════════════════════════════════════════════════════════════════
+
+👶 BEGINNER (Mới)
+   1. npm start
+   2. /autojoin on
+   3. Gửi link
+
+🎯 INTERMEDIATE (Trung bình)
+   1. /autojoin setnoidung [text]
+   2. /viewzalolinks all
+   3. /joinlog clear
+
+🚀 ADVANCED (Nâng cao)
+   1. Sửa code autojoinzalo.js
+   2. Thay đổi delay
+   3. Tùy chỉnh regex
+
+═════════════════════════════════════════════════════════════════════════════
+
+⚠️ LƯỚI LƯU Ý
+═════════════════════════════════════════════════════════════════════════════
+
+❌ KHÔNG NÊN:
+   • Spam join quá 10 nhóm/phút
+   • Join nhóm có admin bốc bạn
+   • Gửi nội dung spam/quảng cáo lừa
+   • Thay đổi code API join
+
+✅ NÊN:
+   • Tôn trọng luật mỗi nhóm
+   • Dùng để quảng bá bot hữu ích
+   • Kiểm tra log xem join được không
+   • Backup file noidung.txt
+
+═════════════════════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING NHANH
+═════════════════════════════════════════════════════════════════════════════
+
+❌ Bot không tự động join?
+✅ Làm: /autojoin status → phải ON
+
+❌ Bot không gửi tin?
+✅ Làm: /autojoin view → check nội dung
+
+❌ Lỗi "joinGroupViaLink not found"?
+✅ Làm: npm install zca-js@latest
+
+❌ Bot spam quá?
+✅ Làm: /autojoin off (tắt tạm)
+
+═════════════════════════════════════════════════════════════════════════════
+
+📖 ĐỌC THÊM
+═════════════════════════════════════════════════════════════════════════════
+
+Bắt đầu:          START_HERE.txt
+Hướng dẫn đầy đủ: README_AUTO_JOIN.txt
+Chi tiết kỹ thuật: HUONG_DAN_AUTO_JOIN.txt
+Lệnh nhanh:       QUICK_COMMANDS.txt
+Danh sách file:   TONG_HOP_FILE_TAO.txt
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎉 CONGRATULATIONS!
+
+Bạn vừa thêm 1 tính năng MẠNH MẼ cho bot!
+
+Bây giờ bot có thể:
+  ✅ Tự động join nhóm Zalo
+  ✅ Tự động gửi tin nhắn chào
+  ✅ Lưu log chi tiết
+  ✅ Quản lý link nhóm
+  ✅ Export dữ liệu ra file
+
+🚀 Ready to launch!
+
+═════════════════════════════════════════════════════════════════════════════
+
+NEXT STEPS:
+1. npm start
+2. /autojoin on
+3. Gửi link zalo.me/g/xxxxx
+4. Xem bot tự động join + gửi tin 🎊
+
+═════════════════════════════════════════════════════════════════════════════
+
+Created: 2026-02-01
+Version: 1.0.0
+Author: Truon
+
+Good luck! 💪

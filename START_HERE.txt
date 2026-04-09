@@ -1,0 +1,271 @@
+╔════════════════════════════════════════════════════════╗
+║         ✅ AUTO-JOIN ZALO BOT - SETUP HOÀN TẤT         ║
+╚════════════════════════════════════════════════════════╝
+
+🎯 CÀI ĐẶT HOÀN THÀNH!
+================================================
+
+Bạn vừa thêm tính năng:
+✅ Tự động join nhóm Zalo
+✅ Tự động gửi tin nhắn chào
+✅ Lưu log hoạt động
+✅ Quản lý link nhóm
+✅ Export link ra file
+
+---
+
+📌 BẮT ĐẦU NGAY
+================================================
+
+BƯỚC 1: Chạy bot
+   $ npm start
+
+BƯỚC 2: Gửi link trong bất kỳ nhóm
+   "Join nhóm này: https://zalo.me/g/mqhezc750"
+
+BƯỚC 3: Bot tự động join + gửi tin 🎉
+
+---
+
+🔧 ĐIỀU KHIỂN BOT
+================================================
+
+BẬT AUTO-JOIN:
+   /autojoin on
+
+TẮT AUTO-JOIN:
+   /autojoin off
+
+XEM TRẠNG THÁI:
+   /autojoin (hoặc /autojoin status)
+
+THAY ĐỔI NỘI DUNG:
+   /autojoin setnoidung Nội dung mới
+
+XEM LOG:
+   /joinlog
+
+XÓA LOG:
+   /joinlog clear
+
+---
+
+📝 FILE CẬP NHẬT NỘI DUNG
+================================================
+
+File: noidung.txt
+Vị trí: Root directory (cùng package.json)
+
+Nội dung mặc định:
+┌─────────────────────────────────┐
+│ 👋 Xin chào mọi người!          │
+│ 🤖 Tôi là bot hỗ trợ tự động    │
+│ ✨ Sẵn sàng phục vụ bạn 24/7    │
+│                                 │
+│ 📌 Các lệnh chính:              │
+│ • /menu - Xem danh sách lệnh    │
+│ • /help [tên lệnh] - Chi tiết   │
+│ • /id - Lấy ID của bạn          │
+│ • /money - Kiểm tra tiền        │
+│                                 │
+│ 💡 Hãy /menu để bắt đầu!        │
+└─────────────────────────────────┘
+
+Có thể sửa theo ý bạn!
+
+---
+
+📂 CẤU TRÚC FILE ĐÃ TẠO
+================================================
+
+plugins/
+├── commands/
+│   ├── autojoin.js ..................... Lệnh quản lý
+│   ├── joinlog.js ...................... Xem log
+│   ├── extractzalolinks.js ............. Lấy link
+│   ├── viewzalolinks.js ................ Xem link
+│   ├── exportzalolinks.js .............. Export link
+│   └── ...
+│
+├── events/
+│   ├── autojoinzalo.js ................. AUTO JOIN ⭐
+│   ├── autoextractlinks.js ............. AUTO EXTRACT
+│   └── ...
+│
+├── autojoin_config.json ............... Config
+├── join_logs/
+│   └── autojoin.log ................... Log file
+│
+└── links_storage/
+    ├── all_zalo_links.txt ............. Tất cả link
+    └── ...
+
+noidung.txt ............................ File nội dung chào
+
+---
+
+🚀 HOẠT ĐỘNG TỰ ĐỘNG
+================================================
+
+Khi chạy: npm start
+
+Bot sẽ:
+1. Load tất cả events & commands
+2. Khởi động autojoinzalo listener
+3. Chờ tin nhắn có link zalo.me/g/xxxxx
+4. Tự động join + gửi tin
+
+Không cần làm gì thêm! 🤖
+
+---
+
+📊 VÍ DỤ HOẠT ĐỘNG
+================================================
+
+Nhóm A có ai gửi:
+   "Mọi người vào đây: https://zalo.me/g/mqhezc750"
+
+Bot sẽ:
+   ✅ Phát hiện link
+   ✅ Join nhóm
+   ✅ Gửi tin chào
+   ✅ Lưu log
+
+Console hiển thị:
+   [AUTO-JOIN] Đang tham gia nhóm: https://zalo.me/g/mqhezc750
+   [AUTO-JOIN] ✅ Join nhóm thành công
+   [AUTO-JOIN] ✅ Gửi tin nhắn thành công
+
+Nhóm mới thấy:
+   👋 Xin chào mọi người! 
+   🤖 Tôi là bot hỗ trợ tự động...
+
+---
+
+⚙️ CẤU HÌNH
+================================================
+
+File: plugins/autojoin_config.json
+
+Bật auto-join:
+   {"enabled": true}
+
+Tắt auto-join:
+   {"enabled": false}
+
+Hoặc dùng lệnh:
+   /autojoin on
+   /autojoin off
+
+---
+
+🔥 TÍNH NĂNG BONUS
+================================================
+
+TRÍCH XUẤT LINK:
+   /extractzalolinks
+   → Lưu link vào file txt
+
+XEM LINK ĐÃ LƯU:
+   /viewzalolinks all    (tất cả)
+   /viewzalolinks group  (nhóm này)
+
+XUẤT RA FILE:
+   /exportzalolinks csv  (Excel)
+   /exportzalolinks json (Code)
+   /exportzalolinks txt  (Text)
+
+---
+
+💡 TIPS
+================================================
+
+1️⃣ Tùy chỉnh nội dung:
+   /autojoin setnoidung Xin chào các bạn!
+
+2️⃣ Kiểm tra log:
+   /joinlog
+
+3️⃣ Tắt tạm thời:
+   /autojoin off
+
+4️⃣ Bật lại:
+   /autojoin on
+
+5️⃣ Edit trực tiếp:
+   Sửa noidung.txt rồi save
+
+---
+
+⚠️ LƯỚI LƯU Ý
+================================================
+
+❌ Không nên:
+   • Spam join quá nhiều nhóm
+   • Join nhóm có admin bốc bạn
+   • Gửi nội dung spam
+
+✅ Nên:
+   • Tôn trọng luật nhóm
+   • Dùng để quảng bá bot
+   • Kiểm tra log
+
+---
+
+🆘 GẶP LỖI?
+================================================
+
+❌ Bot không tự động join
+✅ Kiểm tra:
+   1. /autojoin status → phải ON
+   2. Link có format: https://zalo.me/g/xxxxx không?
+   3. Console có lỗi gì không?
+   4. Restart: /restart
+
+❌ Bot không gửi tin nhắn
+✅ Kiểm tra:
+   1. File noidung.txt tồn tại?
+   2. /autojoin view xem nội dung
+   3. Bot có quyền gửi tin?
+
+---
+
+📞 LỆNH NHANH
+================================================
+
+/autojoin on              ← BẬT
+/autojoin off             ← TẮT
+/autojoin status          ← XEM TRẠNG THÁI
+/autojoin view            ← XEM NỘI DUNG
+/autojoin setnoidung ...  ← ĐỔI NỘI DUNG
+/joinlog                  ← XEM LOG
+/joinlog clear            ← XÓA LOG
+
+---
+
+📖 HƯỚNG DẪN CHI TIẾT
+================================================
+
+Đọc file: README_AUTO_JOIN.txt
+Đọc file: HUONG_DAN_AUTO_JOIN.txt
+Đọc file: TONG_HOP_FILE_TAO.txt
+
+---
+
+🎉 READY TO GO!
+
+Tất cả đã sẵn sàng!
+
+1. npm start
+2. Gửi link trong nhóm
+3. Bot tự động join + gửi tin 🚀
+
+Enjoy! 
+
+═══════════════════════════════════════════════════════
+
+Created: 2026-02-01
+Version: 1.0.0
+Author: Truon
+
+Happy Coding! 💻
