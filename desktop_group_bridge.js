@@ -238,27 +238,63 @@ async function sendGroupMessage(api, payload) {
     throw new Error("Noi dung tin nhan khong duoc de trong.");
   }
 
+  if (!groupIds || groupIds.length === 0) {
+    throw new Error("Khong co group ID nao duoc chon.");
+  }
+
+  // Check if sendMessage exists and is callable
+  if (typeof api.sendMessage !== "function") {
+    throw new Error("API sendMessage khong khả dụng. Kiểm tra Cookie/Login!");
+  }
+
   const results = [];
   let successCount = 0;
   let failCount = 0;
 
   for (const groupId of groupIds) {
     try {
-      await api.sendMessage(message, groupId, ThreadType.Group);
+      // Validate group ID
+      if (!groupId || groupId.trim() === "") {
+        failCount++;
+        results.push({
+          groupId: groupId || "unknown",
+          ok: false,
+          status: "invalid_id",
+          error: "Group ID trống hoặc không hợp lệ.",
+        });
+        continue;
+      }
+
+      // Try to send message
+      const sendResult = await api.sendMessage(message, groupId, ThreadType.Group);
+      
       successCount++;
       results.push({
         groupId,
         ok: true,
         status: "sent",
         error: "",
+        result: sendResult,
       });
     } catch (error) {
       failCount++;
+      const errorMsg = toErrorMessage(error);
+      
+      // Check for specific error patterns
+      let errorStatus = "error";
+      if (errorMsg.includes("not found") || errorMsg.includes("không tồn tại")) {
+        errorStatus = "group_not_found";
+      } else if (errorMsg.includes("permission") || errorMsg.includes("quyền")) {
+        errorStatus = "permission_denied";
+      } else if (errorMsg.includes("blocked") || errorMsg.includes("chặn")) {
+        errorStatus = "blocked";
+      }
+      
       results.push({
         groupId,
         ok: false,
-        status: "error",
-        error: toErrorMessage(error),
+        status: errorStatus,
+        error: errorMsg,
       });
     }
   }
@@ -266,7 +302,7 @@ async function sendGroupMessage(api, payload) {
   return {
     ok: failCount === 0,
     action: "send_group_message",
-    summary: `Gui thanh cong: ${successCount}, loi: ${failCount}`,
+    summary: `Gửi thành công: ${successCount}, lỗi: ${failCount}`,
     results,
   };
 }
