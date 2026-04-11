@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
 )
 
 from core.log_service import LogEntry, LogService
+from core.localization import vi
 
 
 class LogPage(QWidget):
@@ -86,7 +87,7 @@ class LogPage(QWidget):
         self.clear_requested.emit()
 
     def export_logs(self) -> None:
-        path, _ = QFileDialog.getSaveFileName(self, "Export log", str(Path.cwd() / "desktop_logs.txt"), "Text files (*.txt)")
+        path, _ = QFileDialog.getSaveFileName(self, vi("Export log"), str(Path.cwd() / "desktop_logs.txt"), "Text files (*.txt)")
         if not path:
             return
         Path(path).write_text(self.log_service.export_entries(self.filtered_entries()), encoding="utf-8")

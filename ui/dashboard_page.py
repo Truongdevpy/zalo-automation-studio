@@ -15,6 +15,7 @@ from PyQt6.QtWidgets import (
 )
 
 from core.process_manager import ProcessSnapshot
+from core.localization import vi
 
 
 class StatusCard(QFrame):
@@ -97,12 +98,12 @@ class DashboardPage(QWidget):
         layout.addWidget(self.warning_box)
 
     def update_snapshot(self, snapshot: ProcessSnapshot, warning_lines: list[str]) -> None:
-        self.status_card.update_content(snapshot.status, f"Last exit code: {snapshot.last_exit_code if snapshot.last_exit_code is not None else '-'}")
-        self.uptime_card.update_content(snapshot.uptime_text, f"Auto restart se xu ly neu bot crash")
+        self.status_card.update_content(vi(snapshot.status), vi(f"Last exit code: {snapshot.last_exit_code if snapshot.last_exit_code is not None else '-'}"))
+        self.uptime_card.update_content(snapshot.uptime_text, vi("Auto restart se xu ly neu bot crash"))
         self.project_card.update_content(Path(snapshot.project_dir).name, snapshot.project_dir)
-        self.error_card.update_content(str(snapshot.recent_error_count), snapshot.last_crash_reason or "Khong co")
-        self.entry_label.setText(f"Entry file: {snapshot.entry_file}")
-        self.warning_box.setPlainText("\n".join(warning_lines) if warning_lines else "Khong co canh bao.")
+        self.error_card.update_content(str(snapshot.recent_error_count), vi(snapshot.last_crash_reason or "Khong co"))
+        self.entry_label.setText(vi(f"Entry file: {snapshot.entry_file}"))
+        self.warning_box.setPlainText(vi("\n".join(warning_lines) if warning_lines else "Khong co canh bao."))
         self.start_button.setEnabled(not snapshot.is_running)
         self.stop_button.setEnabled(snapshot.is_running)
         self.kill_button.setEnabled(snapshot.is_running)

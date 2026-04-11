@@ -1,0 +1,10 @@
+{
+  "profiles": [
+    {
+      "name": "Default",
+      "account_file": "account.json",
+      "proxy": "",
+      "login_qrcode": false
+    }
+  ]
+}

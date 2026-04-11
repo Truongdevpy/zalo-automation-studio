@@ -14,6 +14,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from core.localization import vi
+
 
 class ConfigPage(QWidget):
     load_requested = pyqtSignal()
@@ -115,4 +117,4 @@ class ConfigPage(QWidget):
     def show_validation(self, message: str, error: bool) -> None:
         color = "#dc2626" if error else "#0f766e"
         self.validation_label.setStyleSheet(f"color:{color}; font-weight:600;")
-        self.validation_label.setText(message)
+        self.validation_label.setText(vi(message))

@@ -1,0 +1,273 @@
+2026-04-10 06:29:13 | ERROR | zalo_desktop_app | zca_createNhóm: [06:29:12] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+TypeLỗi: Cannot read properties of undefined (reading 'length')
+    at API.createNhóm (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\apis\createNhóm.cjs:16:29)
+    at main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:31)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+2026-04-10 06:29:13 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 965, in <lambda>
+    lambda: self.zca_bridge_service.execute(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.settings.node_executable,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        timeout_seconds=self.settings.request_timeout_seconds,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\zca_bridge_service.py", line 73, in execute
+    raise RuntimeLỗi(stderr or stdout or f"Bridge thoát voi ma {completed.returncode}.")
+RuntimeLỗi: [06:29:12] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+TypeLỗi: Cannot read properties of undefined (reading 'length')
+    at API.createNhóm (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\apis\createNhóm.cjs:16:29)
+    at main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:31)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+
+2026-04-10 06:29:17 | ERROR | zalo_desktop_app | zca_getNhómMembersInfo: [06:29:16] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+ZcaApiLỗi: Tham số không hợp lệ
+    at resolveResponse (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\utils.cjs:610:15)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:18)
+2026-04-10 06:29:17 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 965, in <lambda>
+    lambda: self.zca_bridge_service.execute(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.settings.node_executable,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        timeout_seconds=self.settings.request_timeout_seconds,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\zca_bridge_service.py", line 73, in execute
+    raise RuntimeLỗi(stderr or stdout or f"Bridge thoát voi ma {completed.returncode}.")
+RuntimeLỗi: [06:29:16] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+ZcaApiLỗi: Tham số không hợp lệ
+    at resolveResponse (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\utils.cjs:610:15)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:18)
+
+2026-04-10 06:29:51 | DEBUG | zalo_desktop_app | Default: getAllNhóms stderr -> [06:29:50] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+2026-04-10 06:29:51 | INFO | zalo_desktop_app | Default: getAllNhóms
+2026-04-10 06:36:02 | DEBUG | zalo_desktop_app | Default: getAllFriends stderr -> [06:36:01] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+2026-04-10 06:36:02 | INFO | zalo_desktop_app | Default: getAllFriends
+2026-04-10 06:36:14 | ERROR | zalo_desktop_app | zca_acceptFriendRequest: [06:36:13] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+ZcaApiLỗi: Tham số không hợp lệ
+    at resolveResponse (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\utils.cjs:610:15)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:18)
+2026-04-10 06:36:14 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 965, in <lambda>
+    lambda: self.zca_bridge_service.execute(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.settings.node_executable,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        timeout_seconds=self.settings.request_timeout_seconds,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "c:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\zca_bridge_service.py", line 73, in execute
+    raise RuntimeLỗi(stderr or stdout or f"Bridge thoát voi ma {completed.returncode}.")
+RuntimeLỗi: [06:36:13] » Tiến hành login bằng Cóokie
+[34mINFO[0m A new version of zca-js is available: 2.1.2
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:id.zalo.me Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[31mERROR[0m Failed to set cookie: Lỗi: Cóokie not in this host's domain. Cóokie:zaloapp.com Request:chat.zalo.me
+[34mINFO[0m Nhật kýged in as 709930073276413486
+ZcaApiLỗi: Tham số không hợp lệ
+    at resolveResponse (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_modules\zca-js\dist\cjs\utils.cjs:610:15)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async main (C:\Người dùngs\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\node_bridge\zca_operator_bridge.js:35:18)
+
+2026-04-10 17:09:29 | ERROR | zalo_desktop_app | group_join_links: [17:09:29] » Tiến hành login bằng Cookie
+[17:09:29] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[17:09:29] » Cookie không hợp lệ
+2026-04-10 17:09:29 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 699, in <lambda>
+    lambda: self.group_service.join_links(self.settings.node_executable, self.project_dir, links),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 173, in join_links
+    return self._run_bridge(node_executable, project_dir, "join_links", {"links": links})
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 211, in _run_bridge
+    raise RuntimeError(stderr or stdout or f"Bridge thoat voi ma {completed.returncode}.")
+RuntimeError: [17:09:29] » Tiến hành login bằng Cookie
+[17:09:29] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[17:09:29] » Cookie không hợp lệ
+2026-04-10 17:09:38 | ERROR | zalo_desktop_app | group_join_links: [17:09:38] » Tiến hành login bằng Cookie
+[17:09:38] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[17:09:38] » Cookie không hợp lệ
+2026-04-10 17:09:38 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 699, in <lambda>
+    lambda: self.group_service.join_links(self.settings.node_executable, self.project_dir, links),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 173, in join_links
+    return self._run_bridge(node_executable, project_dir, "join_links", {"links": links})
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 211, in _run_bridge
+    raise RuntimeError(stderr or stdout or f"Bridge thoat voi ma {completed.returncode}.")
+RuntimeError: [17:09:38] » Tiến hành login bằng Cookie
+[17:09:38] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[17:09:38] » Cookie không hợp lệ
+2026-04-10 18:10:46 | DEBUG | zalo_desktop_app | Default: getAllGroups stderr -> [18:10:45] » Tiến hành login bằng Cookie
+INFO A new version of zca-js is available: 2.1.2
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+INFO Logged in as 709930073276413486
+2026-04-10 18:10:46 | INFO | zalo_desktop_app | Default: getAllGroups
+2026-04-10 18:11:01 | DEBUG | zalo_desktop_app | Default: getAllFriends stderr -> [18:10:59] » Tiến hành login bằng Cookie
+INFO A new version of zca-js is available: 2.1.2
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+INFO Logged in as 709930073276413486
+2026-04-10 18:11:01 | INFO | zalo_desktop_app | Default: getAllFriends
+2026-04-10 18:11:44 | ERROR | zalo_desktop_app | group_join_links: [18:11:44] » Tiến hành login bằng Cookie
+[18:11:44] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[18:11:44] » Cookie không hợp lệ
+2026-04-10 18:11:44 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 699, in <lambda>
+    lambda: self.group_service.join_links(self.settings.node_executable, self.project_dir, links),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 173, in join_links
+    return self._run_bridge(node_executable, project_dir, "join_links", {"links": links})
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 211, in _run_bridge
+    raise RuntimeError(stderr or stdout or f"Bridge thoat voi ma {completed.returncode}.")
+RuntimeError: [18:11:44] » Tiến hành login bằng Cookie
+[18:11:44] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[18:11:44] » Cookie không hợp lệ
+2026-04-10 20:08:03 | ERROR | zalo_desktop_app | group_join_links: [20:08:03] » Tiến hành login bằng Cookie
+[20:08:03] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[20:08:03] » Cookie không hợp lệ
+2026-04-10 20:08:03 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+             ^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 699, in <lambda>
+    lambda: self.group_service.join_links(self.settings.node_executable, self.project_dir, links),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 173, in join_links
+    return self._run_bridge(node_executable, project_dir, "join_links", {"links": links})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 211, in _run_bridge
+    raise RuntimeError(stderr or stdout or f"Bridge thoat voi ma {completed.returncode}.")
+RuntimeError: [20:08:03] » Tiến hành login bằng Cookie
+[20:08:03] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[20:08:03] » Cookie không hợp lệ
+2026-04-10 21:05:26 | ERROR | zalo_desktop_app | group_send_message: [21:05:26] » Tiến hành login bằng Cookie
+[21:05:26] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[21:05:26] » Cookie không hợp lệ
+2026-04-10 21:05:26 | DEBUG | zalo_desktop_app | Traceback (most recent call last):
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\async_task.py", line 36, in run
+    result = self.fn()
+             ^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\main_window.py", line 775, in <lambda>
+    lambda: self.group_service.send_group_message(self.settings.node_executable, self.project_dir, group_ids, message),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 182, in send_group_message
+    return self._run_bridge(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\truon\Downloads\CV\project2_botzalo\Zeid_Bot-main\core\group_service.py", line 211, in _run_bridge
+    raise RuntimeError(stderr or stdout or f"Bridge thoat voi ma {completed.returncode}.")
+RuntimeError: [21:05:26] » Tiến hành login bằng Cookie
+[21:05:26] » Lỗi đăng nhập Zalo bằng Cookie: ctx.options.polyfill is not a function
+[21:05:26] » Cookie không hợp lệ
+2026-04-11 07:21:00 | DEBUG | zalo_desktop_app | Default: getAllFriends stderr -> [07:20:59] » Tiến hành login bằng Cookie
+INFO A new version of zca-js is available: 2.1.2
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+INFO Logged in as 709930073276413486
+2026-04-11 07:21:00 | INFO | zalo_desktop_app | Default: getAllFriends
+2026-04-11 07:26:09 | DEBUG | zalo_desktop_app | Default: getAllGroups stderr -> [07:26:08] » Tiến hành login bằng Cookie
+INFO A new version of zca-js is available: 2.1.2
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:id.zalo.me Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+ERROR Failed to set cookie: Error: Cookie not in this host's domain. Cookie:zaloapp.com Request:chat.zalo.me
+INFO Logged in as 709930073276413486
+2026-04-11 07:26:09 | INFO | zalo_desktop_app | Default: getAllGroups

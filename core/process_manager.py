@@ -7,6 +7,7 @@ from pathlib import Path
 from PyQt6.QtCore import QObject, QProcess, QTimer, pyqtSignal
 
 from core.log_service import LogEntry, LogLevel, LogService
+from core.utils import inspect_node_runtime
 
 
 @dataclass(slots=True)
@@ -55,6 +56,7 @@ class ProcessManager(QObject):
         self._restart_pending = False
         self._stdout_buffer = ""
         self._stderr_buffer = ""
+        self.minimum_supported_node_major = 20
 
     def configure(self, project_dir: Path, node_executable: str, entry_file: str, auto_restart: bool) -> None:
         self.project_dir = project_dir
@@ -72,6 +74,17 @@ class ProcessManager(QObject):
             return
         if not self.node_executable:
             self._set_error("Khong tim thay Node executable.")
+            return
+        node_runtime = inspect_node_runtime(self.node_executable)
+        if node_runtime.error:
+            self._set_error(node_runtime.error)
+            return
+        if not node_runtime.is_supported(self.minimum_supported_node_major):
+            version_text = node_runtime.version_text or "khong ro"
+            self._set_error(
+                f"Node.js {version_text} khong duoc ho tro cho bot hien tai. "
+                f"Vui long cau hinh Node.js {self.minimum_supported_node_major}+ trong tab Cai dat."
+            )
             return
         if not (self.project_dir / self.entry_file).exists():
             self._set_error(f"Khong tim thay entry file: {self.entry_file}")

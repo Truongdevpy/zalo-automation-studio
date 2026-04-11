@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -10,6 +11,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+ANSI_ESCAPE_RE = re.compile(r"\x1B\[[0-?]*[ -/]*[@-~]")
 
 
 @dataclass(slots=True)
@@ -21,8 +24,25 @@ class FileState:
     detail: str = "-"
 
 
+@dataclass(slots=True)
+class NodeRuntimeInfo:
+    executable: str
+    version_text: str = ""
+    major: int | None = None
+    minor: int | None = None
+    patch: int | None = None
+    error: str = ""
+
+    def is_supported(self, minimum_major: int = 20) -> bool:
+        return self.major is not None and self.major >= minimum_major
+
+
 def ensure_directory(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
+
+
+def strip_ansi_sequences(text: str) -> str:
+    return ANSI_ESCAPE_RE.sub("", text or "")
 
 
 def safe_read_text(path: Path, default: str = "", encoding: str = "utf-8") -> str:
@@ -113,6 +133,50 @@ def folder_size(path: Path) -> int:
 
 def detect_node_executable() -> str:
     return shutil.which("node") or ""
+
+
+def inspect_node_runtime(node_executable: str) -> NodeRuntimeInfo:
+    executable = (node_executable or "").strip()
+    if not executable:
+        return NodeRuntimeInfo(executable="", error="Chua cau hinh Node executable.")
+
+    try:
+        completed = subprocess.run(
+            [executable, "-v"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except FileNotFoundError:
+        return NodeRuntimeInfo(executable=executable, error="Khong tim thay Node executable.")
+    except OSError as error:
+        return NodeRuntimeInfo(executable=executable, error=f"Khong chay duoc Node executable: {error}")
+    except subprocess.TimeoutExpired:
+        return NodeRuntimeInfo(executable=executable, error="Kiem tra phien ban Node bi timeout.")
+
+    output = (completed.stdout or completed.stderr or "").strip()
+    match = re.search(r"v?(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)", output)
+    if completed.returncode != 0 and not match:
+        return NodeRuntimeInfo(
+            executable=executable,
+            version_text=output,
+            error=output or f"Lenh kiem tra Node that bai voi ma {completed.returncode}.",
+        )
+    if not match:
+        return NodeRuntimeInfo(
+            executable=executable,
+            version_text=output,
+            error="Khong doc duoc phien ban Node.",
+        )
+
+    return NodeRuntimeInfo(
+        executable=executable,
+        version_text=match.group(0),
+        major=int(match.group("major")),
+        minor=int(match.group("minor")),
+        patch=int(match.group("patch")),
+    )
 
 
 def discover_entry_files(project_dir: Path) -> list[str]:

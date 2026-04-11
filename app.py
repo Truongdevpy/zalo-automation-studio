@@ -11,7 +11,7 @@ from main_window import MainWindow
 
 def main() -> int:
     app = QApplication(sys.argv)
-    app.setApplicationName("Zalo Bot Desktop Manager")
+    app.setApplicationName("Bảng Điều Khiển Vận Hành Zalo")
 
     settings_service = SettingsService(
         storage_path=Path(__file__).resolve().parent / "desktop_manager_settings.json",

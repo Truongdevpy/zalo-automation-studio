@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 )
 
 from core.data_service import DataSnapshot
+from core.localization import vi
 from core.utils import format_bytes
 
 
@@ -90,10 +91,10 @@ class DataPage(QWidget):
         for row, state in enumerate(snapshot.files):
             values = [
                 str(state.path),
-                "Co" if state.exists else "Khong",
+                vi("Co") if state.exists else vi("Khong"),
                 format_bytes(state.size_bytes) if state.exists else "-",
                 state.modified_at,
-                state.detail,
+                vi(state.detail),
             ]
             for column, value in enumerate(values):
                 self.table.setItem(row, column, QTableWidgetItem(value))

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 
+from core.utils import strip_ansi_sequences
+
 
 class LogLevel(str, Enum):
     INFO = "INFO"
@@ -32,7 +34,7 @@ class LogService:
     def create_entries_from_chunk(self, chunk: str, stream: str) -> list[LogEntry]:
         entries: list[LogEntry] = []
         for raw_line in chunk.splitlines():
-            line = raw_line.rstrip()
+            line = strip_ansi_sequences(raw_line).rstrip()
             if not line:
                 continue
             entries.append(

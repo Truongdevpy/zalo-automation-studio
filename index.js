@@ -1,4 +1,5 @@
 const { spawn } = require("child_process");
+const path = require("path");
 const logger = require("./utils/logger");
 const semver = require("semver");
 
@@ -13,10 +14,9 @@ const semver = require("semver");
 
 
     function startProject() {
-        const child = spawn("node", ["Zeid.js"], {
+        const child = spawn(process.execPath, [path.join(__dirname, "Zeid.js")], {
             cwd: __dirname,
-            stdio: "inherit",
-            shell: true
+            stdio: "inherit"
         });
 
         child.on("close", (code) => {
